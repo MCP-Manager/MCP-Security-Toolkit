@@ -1,4 +1,4 @@
-# MCP-Checklists
+# MCP Security Checklists
 
 We're a team of security and AI enthusiasts building [MCP Manager](https://mcpmanager.ai), a comprehensive MCP security solution for businesses of all sizes.
 
