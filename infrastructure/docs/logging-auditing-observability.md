@@ -20,11 +20,13 @@ Our team will be adding lots of valuable checklists and other resources for peop
 
 Built-in, standard MCP server logs are fine for ad-hoc, on the spot debugging when you’re configuring servers and clients, but they aren’t suitable for large scale monitoring and audits, particularly when you need to see interactions across multiple servers, or are interested in tracking more advanced events like security breaches or policy violations. 
 
-Achieving a level of logging that is suitable for audits and full end-to-end tracability (particularly at enterprise-level) requires a different level of retrievability, reliability, and structure.
+Achieving a level of logging that is suitable for audits and full end-to-end traceability (particularly at enterprise-level) requires a different level of retrievability, reliability, and structure.
 
 Use this checklist to enhance the logging solution you are creating for your own MCP ecosystem, in order to make it suitable for business use or for a particularly big MCP stack.
 
 You can also use the checklist to validate and select gateways/proxies that offer more advanced logging and auditing capabilities.
+
+For a full walkthrough, read our guide to [MCP server logging](https://mcpmanager.ai/blog/mcp-logging/).
 
 ## Why Enrich Your Logs With Contextual Metadata?
 Enriching your logs with contextual metadata improves your ability to:
@@ -41,35 +43,57 @@ Enriching your logs with contextual metadata improves your ability to:
 The list below gives you the core metadata (columns) that you should capture in your logs with advised formats. If using technical logs for auditing is new to you then you can also use this list as a quick reference to understand what each datapoint represents. 
 
 The list below doesn’t represent the totality of all the data you should capture, but any logging function you configure should include these datapoints at a minimum.
-- **Timestamp:** When the event occurred in ISO format.
-- **Log Level:** What is the nature/severity of the item logged. Common log levels are: TRACE, DEBUG, INFO, WARN, ERROR, FATAL)
-- **Response Code:** The response code returned by the server, such as 200, 401, 500 etc. This is useful when debugging, to exclude successful requests and filter down to specific errors.
-- **Response Type:** The format or kind of response sent (e.g., JSON, XML, HTML, or a domain-specific response type).
-- **Headers:** JSON representation of the HTTP response headers/header fields that were returned by the server  
-- **Event Type:** Text descriptor of the event, for example “mcp-response-success”.
-- **User/Team/Organization IDs:** GUIDs/UUIDs to identify the user that initiated the logged event. Team and organizational IDs are optional but helpful when logging MCP servers at scale.
-- **Tool/Feature ID:** Unique identifier for the tool/feature invoked
-- **Correlation ID:** Unique identifier that is used to trace requests and transactions across multiple tools and servers.
-- **Request ID:** Useful to categorize request types to identify patterns when troubleshooting.
-- **Session ID:** Unique identifier that enables you to link and group events that occurred in the same session. 
-- **Methods/Commands:** What call/invocation was being made in this event (such as getting the list of tools or initializing the connection)
-- **IP Address:** The IP of the user that initiated the event
+- **Timestamp:** When the event occurred, in ISO format.
+- **Duration:** How long the call took, in milliseconds.
+- **User/Team/Organization:** Who started the event. Include the name and email of the person who gave the agent permission, as well as a unique ID.
+- **IP Address:** The IP address of the user who started the event.
+- **AI App (Client):** Which AI app made the request, such as Claude, ChatGPT, or Cursor.
+- **Gateway:** Which gateway handled the request, if you use one.
+- **MCP Server:** The server's name and URL.
+- **Server Identity:** The account used to sign in to the server, especially if it's shared.
+- **Method:** The type of call, such as `tools/call` or `resources/read`.
+- **Tool/Feature Name:** The tool, prompt, or resource used.
+- **Event Type:** A text label for the event, for example "mcp-response-success".
+- **Log Level:** The severity of the event. Common levels are TRACE, DEBUG, INFO, WARN, ERROR, and FATAL.
+- **Policy Result:** Which rule ran, and whether it passed, changed, or blocked the call.
+- **Response Code:** The code returned by the server, such as 200, 401, or 500.
+- **Response Type:** The format of the response, such as JSON.
+- **Token Count:** The estimated size of the message in tokens.
+- **Correlation ID:** Links every log entry that belongs to the same message.
+- **Trace ID:** Follows one request across systems, using the OpenTelemetry standard.
+- **Request ID:** Identifies an individual request.
+- **Session ID (older servers only):** The July 2026 MCP specification removed protocol-level sessions, so newer servers may not have one.
+
+#### Optional: Message Contents
+- **Headers and body:** The full request and response. These help with debugging but can contain sensitive data. If you don't need them, log metadata only.
+
+#### Events That Are Easy to Miss
+- Calls that a rule blocked, and responses it changed
+- Changes to a tool's name or description after you approved it
+- Failed sign-ins and expired credentials
+- Changes to your own logging, access, or policy settings
 
 ### Logs Should Not Include
 - Credentials
 - Secrets
 - API Keys
 - Environment Variables
-- PII (personal identifying information)
+- PII (personally identifiable information), other than the user details listed above
+
+Redacting data before it reaches the AI model doesn't always remove it from your logs, so check both.
+
+MCP traffic shouldn't carry PII in the first place, especially if you work in a regulated industry like healthcare or finance.
 
 ### Logging Implementation Best Practices:
-- Use a standardized, structured log format like [OpenTelemetry](https://www.groundcover.com/opentelemetry/opentelemetry-logs)
+- Use a standardized, structured log format like [OpenTelemetry](https://opentelemetry.io/docs/)
 - Control access to logs - behind some form of login/password protection
 - Monitor for sensitive content  and exclude/sanitize/mask all sensitive data from logs where possible (especially in headers).
-- Enable logs to be structured and exported as CSV files, for easier investigation and aggregation, and for importing into Security Information and Event Management (SIEM) systems. Alternatively, use a log drain platform like Splunk to aggregate your logs and make them searchable.
+- Send logs to your SIEM or observability tool through OpenTelemetry, so your security team can search them and set up alerts. Use CSV exports for one-time reviews.
 - Consider using [asynchronous logging mechanisms](https://getpino.io/#/docs/asynchronous?id=asynchronous-logging), batch processing, and log buffering to reduce overhead.
-- Consider using libraries like [Pinot Logging](https://getpino.io/) to implement most of these best practices.
-- Ensure any middleware (such as an MCP gateway) preserves header content, particularly, but don’t forget to sanitize sensitive headers like “authorization”.
+- Consider using libraries like [Pino](https://getpino.io/) to implement most of these best practices.
+- If you log headers, remove sensitive ones like `authorization` first.
+- Decide how long to keep logs based on your regulations and contracts. For example, PCI DSS requires 12 months.
+- Don't rely on MCP's built-in logging feature. The July 2026 MCP specification deprecated it.
 
 ⬆️ [Jump to Table of Contents](#-table-of-contents)
 
