@@ -95,6 +95,6 @@ Enterprise-level authentication for MCP server usage requires the use of an MCP 
 
 An MCP gateway like [MCP Manager](https://mcpmanager.ai/) is essential for using MCP servers at enterprise level.
 
-Adding an MCP gateway allows you to implement and manage the various components of identity management, protect your organization from the full spectrum of MCP-based attack vectors, and make the benefits of MCP servers accessible to technical and non-technical personnel alike.
+Adding an MCP gateway allows you to implement and manage the various components of identity management, help protect your organization against MCP-based attack vectors, and make the benefits of MCP servers accessible to technical and non-technical personnel alike.
 
-[MCP Manager](https://mcpmanager.ai/) is the MCP gateway that gives organizations comprehensive protection against security threats and control over their MCP ecosystem.
+[MCP Manager](https://mcpmanager.ai/) is the MCP gateway that helps protect organizations against security threats and gives them control over their MCP ecosystem.

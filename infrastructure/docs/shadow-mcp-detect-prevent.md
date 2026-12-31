@@ -2,7 +2,7 @@
 
 ## Author Information
 
-Created by the team at: [MCP Manager](https://mcpmanager.ai/). MCP Manager is an MCP gateway which ensures secure enterprise adoption of AI agents and MCP servers.
+Created by the team at: [MCP Manager](https://mcpmanager.ai/). MCP Manager is an MCP gateway that helps enterprises adopt AI agents and MCP servers securely.
 
 Our team will be adding lots of valuable checklists and other resources for people creating and securing their MCP ecosystem.
 
@@ -25,7 +25,7 @@ If you don't know what shadow servers are, it's essentially the same as shadow I
 
 Note that some of these recommendations are dependent on having specific technologies in place, or consist of a choice of multiple options to achieve the same capability.
 
-Of course, all of the below are just helpful, practical suggestions. It is ultimately your responsibility to decide how you will secure your organization against shadow MCP server use and other MCP-based security risks. For comprehensive mitigation against MCP-based security risks use an MCP gateway like our own MCP Manager.
+Of course, all of the below are just helpful, practical suggestions. It is ultimately your responsibility to decide how you will secure your organization against shadow MCP server use and other MCP-based security risks. To help reduce MCP-based security risks, use an MCP gateway like our own MCP Manager.
 
 ## 👮 Process and Policy/Directives
 
@@ -55,8 +55,8 @@ If your organization uses a Next-Generation Firewall, IDS (Intrusion Detection S
     -    initialize
     -    tools/list
     -    tools/call
-    -    sampling/complete
-    -    elicitation/request
+    -    sampling/createMessage
+    -    elicitation/create
     -    notifications/tools/list_changed
  
 _For example:_
@@ -79,6 +79,7 @@ _For example:_
 ```  
 -   Calls to typical MCP endpoints (e.g., /mcp, /api/mcp, /messages)
 -   Response headers that include values like "MCP-Session-ID" 
+-   Servers and clients on the July 2026 MCP spec no longer send `initialize` or a session ID header. For those, look for the `Mcp-Method` request header.
 -   Responses using Content-Type"text/event-stream" (used in SSE MCP transports)
 
 If your organization uses an EDR (Endpoint Detection and Response) solution, or an IDS you can use it to:
@@ -99,4 +100,4 @@ We're not able to provide comprehensive guidance on how to build your own shadow
 
 Shadow MCP use is just one of the many security risks that enterprises using AI and MCP servers need to protect themselves against. Here is a [list of the key MCP-based security risks](https://github.com/MCP-Manager/MCP-Checklists/blob/main/infrastructure/docs/mcp-security-threat-list.md) you should be aware of right now.
 
-🛡️ For **comprehensive protection** against MCP and AI security risks use - [MCP Manager](https://mcpmanager.ai/).
+🛡️ To **help protect against** MCP and AI security risks, use [MCP Manager](https://mcpmanager.ai/).
