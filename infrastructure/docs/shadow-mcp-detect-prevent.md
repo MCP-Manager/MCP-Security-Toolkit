@@ -2,7 +2,7 @@
 
 ## Author Information
 
-Created by the team at: [MCP Manager](https://mcpmanager.ai/). MCP Manager is an MCP gateway which ensures secure enterprise adoption of AI agents and MCP servers.
+Created by the team at: [MCP Manager](https://mcpmanager.ai/). MCP Manager is an MCP gateway that helps enterprises adopt AI agents and MCP servers securely.
 
 Our team will be adding lots of valuable checklists and other resources for people creating and securing their MCP ecosystem.
 
@@ -55,8 +55,8 @@ If your organization uses a Next-Generation Firewall, IDS (Intrusion Detection S
     -    initialize
     -    tools/list
     -    tools/call
-    -    sampling/complete
-    -    elicitation/request
+    -    sampling/createMessage
+    -    elicitation/create
     -    notifications/tools/list_changed
  
 _For example:_
@@ -79,6 +79,7 @@ _For example:_
 ```  
 -   Calls to typical MCP endpoints (e.g., /mcp, /api/mcp, /messages)
 -   Response headers that include values like "MCP-Session-ID" 
+-   Servers and clients on the July 2026 MCP spec no longer send `initialize` or a session ID header. For those, look for the `Mcp-Method` request header.
 -   Responses using Content-Type"text/event-stream" (used in SSE MCP transports)
 
 If your organization uses an EDR (Endpoint Detection and Response) solution, or an IDS you can use it to:
