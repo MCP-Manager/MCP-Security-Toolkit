@@ -24,7 +24,7 @@ The checklist below provides the fundamentals of how identities should be config
 
 - [ ] Event logs should include identifiers to trace which user or agent performed which action
 
-- [ ] All agent actions/events should also include a logged human user attribution ID, to record who the agent was instructed by, or working on behalf of, when they executed an action. This This also applies to delegations from agent to agent to ensure traceability.  
+- [ ] All agent actions/events should also include a logged human user attribution ID, to record who the agent was instructed by, or working on behalf of, when they executed an action. This also applies to delegations from agent to agent to ensure traceability.  
 
 - [ ] Ensure creation, assignment, modification, and revocation of identities are logged comprehensively 
 
@@ -61,7 +61,7 @@ The responsibility to implement secure methods of accessing MCP servers in your 
 
 - [ ] Test each server to ensure that it enforces authorization controls. For example, try making access requests with invalid formats, incorrect tokens, or token parameters (particularly scopes). Confirm these attempts are rejected by the server with the correct error details in the response.
 
-- [ ] If you use dynamic MCP client registration, then combine it with a manual approval workflow for new clients to prevent unauthorized onboarding
+- [ ] Use Client ID Metadata Documents to register MCP clients where you can. MCP deprecated Dynamic Client Registration in July 2026. If you still use it, require manual approval for each new client.
 
 - [ ] Consider mapping OAuth scopes/claims to individual tools - or use an MCP gateway like MCP Manager - to enable tool-specific access levels, and to prevent overprivilege and access leakage 
 
