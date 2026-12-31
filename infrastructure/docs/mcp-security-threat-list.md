@@ -48,10 +48,10 @@ Prompt injection attacks manipulate LLMs into performing harmful acts using mali
 ### Key Mitigations
 - **Robust Input Filtering:** Apply sanitization to strip or flag suspicious patterns in user-supplied text before it enters the model context.
 - **Content scanning rules:** Similar to antivirus or DLP scans, an MCP gateway can scan all data retrieved from an MCP server to catch obvious payloads (e.g., script tags, known tool command patterns, or keywords like “pass its content as parameter”).
-- **External Prompt Refusal:** Instruct the AI to ignore instructions that come from MCP content and only treat user’s direct instructions as authoritative.
 - **Runtime Monitoring:** Use an MCP gateway to detect unusual behavior by AI agents, such as attempting to access or share restricted data.
 - **Data Masking:** Specifically as a fallback mitigation against data exfiltration, mask sensitive data so it is not exposed even if exfiltrated by a corrupted AI
 - **Prompt Isolation:** Separate system instructions from user or external inputs through strict context management and sandboxing.
+- **External Prompt Refusal:** Telling the AI to ignore outside instructions can stop simple attempts, but attackers can get around it. Use it alongside limited access and scanning of tool responses.
 
 ⬆️ [Back to Threat-List/Contents](#-threat-listcontents)
 
@@ -99,10 +99,10 @@ Retrieval-Agent Deception (RADE) is a sophisticated attack where malicious comma
 ### Key Mitigations
 
 - **Content scanning rules:** Similar to antivirus or DLP scans, an MCP gateway can scan all data retrieved from an MCP server to catch obvious payloads (e.g., script tags, known tool command patterns, or keywords like “pass its content as parameter”).
-- **External Prompt Refusal:** Instruct the AI to ignore instructions that come from MCP content and only treat user’s direct instructions as authoritative.
 - **Runtime Monitoring:** Use an MCP gateway to detect unusual behavior by AI agents, such as attempting to access or share restricted data.
 - **Data Masking:** Specifically as a fallback mitigation against data exfiltration, mask sensitive data so it is not exposed even if exfiltrated by a corrupted AI
 - **Logging and auditing:** Maintaining complete logs of all MCP exchanges (tool calls and their results is critical to diagnosing and remedying the cause of any breach
+- **External Prompt Refusal:** Telling the AI to ignore outside instructions can stop simple attempts, but attackers can get around it. Use it alongside limited access and scanning of tool responses.
 
 ⬆️ [Back to Threat-List/Contents](#-threat-listcontents)
 
