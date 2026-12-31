@@ -25,7 +25,7 @@ If you don't know what shadow servers are, it's essentially the same as shadow I
 
 Note that some of these recommendations are dependent on having specific technologies in place, or consist of a choice of multiple options to achieve the same capability.
 
-Of course, all of the below are just helpful, practical suggestions. It is ultimately your responsibility to decide how you will secure your organization against shadow MCP server use and other MCP-based security risks. For comprehensive mitigation against MCP-based security risks use an MCP gateway like our own MCP Manager.
+Of course, all of the below are just helpful, practical suggestions. It is ultimately your responsibility to decide how you will secure your organization against shadow MCP server use and other MCP-based security risks. To help reduce MCP-based security risks, use an MCP gateway like our own MCP Manager.
 
 ## 👮 Process and Policy/Directives
 
@@ -99,4 +99,4 @@ We're not able to provide comprehensive guidance on how to build your own shadow
 
 Shadow MCP use is just one of the many security risks that enterprises using AI and MCP servers need to protect themselves against. Here is a [list of the key MCP-based security risks](https://github.com/MCP-Manager/MCP-Checklists/blob/main/infrastructure/docs/mcp-security-threat-list.md) you should be aware of right now.
 
-🛡️ For **comprehensive protection** against MCP and AI security risks use - [MCP Manager](https://mcpmanager.ai/).
+🛡️ To **help protect against** MCP and AI security risks, use [MCP Manager](https://mcpmanager.ai/).
